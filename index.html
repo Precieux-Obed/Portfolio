@@ -532,14 +532,72 @@
         <div class="veille-section">
             <div class="veille-h3">5 — Phrase de synthèse</div>
             <div class="veille-quote">"Crossplane est un outil à suivre pour un administrateur systèmes et réseaux car il transforme Kubernetes en control plane d'infrastructure, et la veille permet de savoir quand et comment l'adopter tout en gardant ses déploiements maintenus et sécurisés."</div>
-        </div>
-        <div class="veille-section">
+        <style>
+  .veille-table-wrap {
+    margin-top: 1rem;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 107, 0, 0.25);
+    background: rgba(20, 20, 25, 0.75);
+  }
+  .veille-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    text-align: left;
+  }
+  .veille-table thead {
+    background: rgba(255, 107, 0, 0.14);
+    border-bottom: 1px solid rgba(255, 107, 0, 0.35);
+  }
+  .veille-table th {
+    padding: 0.85rem 1rem;
+    color: #ff6b00;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .veille-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    color: #d1d5db;
+  }
+  .veille-table tbody tr:hover {
+    background: rgba(255, 107, 0, 0.07);
+  }
+  .veille-badge {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e5e7eb;
+    white-space: nowrap;
+  }
+  .veille-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+  .veille-link:hover {
+    color: #ff6b00;
+    text-decoration: underline;
+  }
+</style>
+
+<div class="veille-section">
   <div class="veille-h3">6 – Derniers articles collectés automatiquement</div>
-  <p class="veille-p" id="veille-maj"></p>
-  <div class="tableau">
-    <table>
+  <p class="veille-p" id="veille-maj" style="opacity: 0.75; font-size: 0.85rem;"></p>
+  <div class="veille-table-wrap">
+    <table class="veille-table">
       <thead>
-        <tr><th>Date</th><th>Source</th><th>Article</th></tr>
+        <tr>
+          <th style="width: 120px;">Date</th>
+          <th style="width: 230px;">Source</th>
+          <th>Article / Release</th>
+        </tr>
       </thead>
       <tbody id="veille-articles">
         <tr><td colspan="3">Chargement…</td></tr>
@@ -558,18 +616,37 @@
       const donnees = await reponse.json();
       corps.replaceChildren();
       maj.textContent = "Dernière mise à jour : " + donnees.updated;
-      for (const a of donnees.articles) {
+
+      // Dédoublonnage + limite aux 12 derniers articles
+      const vus = new Set();
+      const uniques = donnees.articles.filter(a => {
+        if (vus.has(a.link)) return false;
+        vus.add(a.link);
+        return true;
+      }).slice(0, 12);
+
+      for (const a of uniques) {
         const ligne = document.createElement("tr");
         const cDate = document.createElement("td");
         const cSource = document.createElement("td");
         const cTitre = document.createElement("td");
+        const badge = document.createElement("span");
         const lien = document.createElement("a");
+
         cDate.textContent = a.date;
-        cSource.textContent = a.source;
+        cDate.style.whiteSpace = "nowrap";
+
+        badge.className = "veille-badge";
+        badge.textContent = a.source;
+        cSource.appendChild(badge);
+
+        lien.className = "veille-link";
         lien.textContent = a.title;
         lien.href = a.link;
+        lien.target = "_blank";
         lien.rel = "noopener";
         cTitre.appendChild(lien);
+
         ligne.append(cDate, cSource, cTitre);
         corps.appendChild(ligne);
       }
@@ -584,8 +661,6 @@
     }
   })();
 </script>
-
-    </div>
 </section>
     <script>
         // Curseur custom
