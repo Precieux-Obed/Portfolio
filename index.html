@@ -533,6 +533,57 @@
             <div class="veille-h3">5 — Phrase de synthèse</div>
             <div class="veille-quote">"Crossplane est un outil à suivre pour un administrateur systèmes et réseaux car il transforme Kubernetes en control plane d'infrastructure, et la veille permet de savoir quand et comment l'adopter tout en gardant ses déploiements maintenus et sécurisés."</div>
         </div>
+        <div class="veille-section">
+  <div class="veille-h3">6 – Derniers articles collectés automatiquement</div>
+  <p class="veille-p" id="veille-maj"></p>
+  <div class="tableau">
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Source</th><th>Article</th></tr>
+      </thead>
+      <tbody id="veille-articles">
+        <tr><td colspan="3">Chargement…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  (async () => {
+    const corps = document.getElementById("veille-articles");
+    const maj = document.getElementById("veille-maj");
+    try {
+      const reponse = await fetch("data/veille-crossplane.json", { cache: "no-store" });
+      if (!reponse.ok) throw new Error(reponse.status);
+      const donnees = await reponse.json();
+      corps.replaceChildren();
+      maj.textContent = "Dernière mise à jour : " + donnees.updated;
+      for (const a of donnees.articles) {
+        const ligne = document.createElement("tr");
+        const cDate = document.createElement("td");
+        const cSource = document.createElement("td");
+        const cTitre = document.createElement("td");
+        const lien = document.createElement("a");
+        cDate.textContent = a.date;
+        cSource.textContent = a.source;
+        lien.textContent = a.title;
+        lien.href = a.link;
+        lien.rel = "noopener";
+        cTitre.appendChild(lien);
+        ligne.append(cDate, cSource, cTitre);
+        corps.appendChild(ligne);
+      }
+    } catch (e) {
+      corps.replaceChildren();
+      const ligne = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.colSpan = 3;
+      cell.textContent = "Aucun article pour le moment.";
+      ligne.appendChild(cell);
+      corps.appendChild(ligne);
+    }
+  })();
+</script>
 
     </div>
 </section>
