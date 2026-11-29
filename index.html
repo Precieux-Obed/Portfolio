@@ -127,6 +127,7 @@
         .veille-p { color: #BBB; line-height: 1.7; font-size: 0.95rem; }
         .veille-p b { color: var(--text); }
         .veille-p em { color: var(--accent); font-style: italic; }
+        .veille-p a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
         .veille-ul { color: #BBB; padding-left: 1.5rem; line-height: 1.9; font-size: 0.95rem; }
         .veille-ul li b { color: var(--text); }
         .veille-ol { color: #BBB; padding-left: 1.5rem; line-height: 1.9; font-size: 0.95rem; }
@@ -389,40 +390,40 @@
     <div class="veille-content">
 
         <div class="veille-section">
-            <div class="veille-h2">RESPONDER (PENTEST / RÉSEAU)</div>
+            <div class="veille-h2">CROSSPLANE (INFRASTRUCTURE / KUBERNETES)</div>
         </div>
 
         <div class="veille-section">
-            <div class="veille-h3">QU'EST-CE QUE RESPONDER ?</div>
-            <p class="veille-p"><b>Responder</b> est un outil open source d'<b>empoisonnement de protocoles réseau</b> et de <b>capture d'authentification</b> utilisé en tests d'intrusion (pentest).</p>
+            <div class="veille-h3">QU'EST-CE QUE CROSSPLANE ?</div>
+            <p class="veille-p"><b>Crossplane</b> est un framework open source, projet de la <b>Cloud Native Computing Foundation (CNCF)</b>, qui permet de construire des <b>control planes cloud-native</b> sans écrire de code. Il étend Kubernetes pour décrire et gérer de l'infrastructure avec des fichiers YAML, comme on gère des applications.</p>
         </div>
 
         <div class="veille-section">
             <div class="veille-h3">Objectif principal</div>
-            <p class="veille-p">Tester la <b>robustesse des configurations réseau</b> d'une entreprise en interceptant automatiquement les requêtes de secours mal sécurisées pour collecter des empreintes de mots de passe (hashes).</p>
+            <p class="veille-p">Gérer l'infrastructure de façon <b>déclarative</b> : on décrit l'état voulu, et Crossplane le <b>réconcilie en continu</b> avec l'état réel, au lieu d'exécuter un script une seule fois.</p>
         </div>
 
         <div class="veille-section">
-            <div class="veille-h3">Protocoles ciblés (les plus courants)</div>
-            <p class="veille-p">Responder fonctionne sur de nombreux services réseau, notamment :</p>
+            <div class="veille-h3">Composants clés (les plus courants)</div>
+            <p class="veille-p">Crossplane s'organise autour de plusieurs briques, notamment :</p>
             <ul class="veille-ul">
-                <li>LLMNR (Link-Local Multicast Name Resolution)</li>
-                <li>NBT-NS (NetBIOS Name Service)</li>
-                <li>mDNS (Multicast DNS)</li>
-                <li>WPAD (Découverte automatique de proxy web)</li>
-                <li>DHCPv6 (Attaques par interception via le protocole IPv6)</li>
-                <li>SMB / HTTP / FTP / LDAP (Pour forcer la capture d'authentification)</li>
+                <li>Providers (connexion à AWS, Azure, GCP, Kubernetes…)</li>
+                <li>Managed Resources (ressources d'infrastructure créées par un provider)</li>
+                <li>Composite Resources (XR) et leur définition (XRD)</li>
+                <li>Compositions (assemblage de plusieurs ressources en un modèle réutilisable)</li>
+                <li>Functions (logique qui construit le contenu d'une Composition)</li>
+                <li>Packages (distribution des providers, functions et configurations)</li>
             </ul>
         </div>
 
         <div class="veille-section">
-            <div class="veille-h3">Cas d'usage en pentest — Utilisations légitimes (en audit sécurité)</div>
-            <p class="veille-p">Responder est utilisé pour :</p>
+            <div class="veille-h3">Cas d'usage en entreprise — Utilisations légitimes</div>
+            <p class="veille-p">Crossplane est utilisé pour :</p>
             <ul class="veille-ul">
-                <li>Vérifier si des protocoles réseau obsolètes ou dangereux sont actifs sur le réseau local</li>
-                <li>Tester la résistance à une attaque par interception de flux (Man-in-the-Middle)</li>
-                <li>Évaluer la vulnérabilité des postes de travail face au vol de hashes NTLM</li>
-                <li>Simuler une attaque réaliste d'un attaquant déjà introduit dans le réseau interne</li>
+                <li>Construire une plateforme interne en libre-service (Internal Developer Platform)</li>
+                <li>Standardiser la création d'infrastructure sur plusieurs clouds</li>
+                <li>Piloter l'infrastructure en GitOps (Argo CD, Flux)</li>
+                <li>Proposer aux équipes une API simple qui masque la complexité de l'infrastructure</li>
             </ul>
         </div>
 
@@ -430,22 +431,21 @@
             <div class="veille-h3">Ma méthode de veille</div>
             <p class="veille-p" style="margin-bottom:0.8rem;"><b>Google Alerts</b> — Mots clés :</p>
             <ul class="veille-ul" style="margin-bottom:1.2rem;">
-                <li>Responder lgandx GitHub</li>
-                <li>LLMNR NBT-NS poisoning</li>
-                <li>NTLM relay attack</li>
-                <li>Désactiver LLMNR GPO Windows</li>
-                <li>DHCPv6 spoofing security</li>
-                <li>Sécurité réseau local Active Directory</li>
+                <li>Crossplane Kubernetes</li>
+                <li>Crossplane Composition Functions</li>
+                <li>Crossplane v2 release</li>
+                <li>Upbound Crossplane</li>
+                <li>Crossplane vs Terraform</li>
+                <li>Infrastructure as code Kubernetes control plane</li>
             </ul>
             <p class="veille-p" style="margin-bottom:0.8rem;"><b>Feedly (sources suivies)</b> — Sites et flux :</p>
             <ul class="veille-ul">
-                <li>Kali Linux Blog</li>
-                <li>The Hacker News</li>
-                <li>TrustedSec Blog</li>
-                <li>HackTricks (Networking / Windows)</li>
-                <li>GitHub – lgandx/Responder</li>
-                <li>Microsoft Security Response Center (MSRC)</li>
-                <li>ANSSI (Notes techniques et alertes du CERT-FR)</li>
+                <li>Blog Crossplane</li>
+                <li>GitHub – crossplane/crossplane (releases)</li>
+                <li>GitHub – crossplane/upjet (releases)</li>
+                <li>Blog CNCF</li>
+                <li>Blog Kubernetes</li>
+                <li>Upbound (blog et notes de version)</li>
             </ul>
         </div>
 
@@ -454,22 +454,22 @@
             <ol class="veille-ol">
                 <li><b>Collecte</b>
                     <ul>
-                        <li>Réception automatique des articles via Google Alerts et Feedly concernant les attaques réseau, les protocoles Microsoft et les outils de pentest.</li>
+                        <li>Réception automatique des articles via Google Alerts et Feedly concernant Crossplane, Kubernetes et l'infrastructure as code.</li>
                     </ul>
                 </li>
                 <li><b>Tri</b>
                     <ul>
-                        <li>Je garde uniquement les informations liées : aux attaques par empoisonnement de flux, au relais NTLM, aux correctifs de sécurité des systèmes d'exploitation, et aux configurations de durcissement réseau (GPO).</li>
+                        <li>Je garde uniquement les informations liées : aux nouvelles versions de Crossplane, aux évolutions d'architecture (passage de la v1 à la v2), aux providers et aux Compositions, et aux correctifs de sécurité.</li>
                     </ul>
                 </li>
                 <li><b>Analyse</b>
                     <ul>
-                        <li>Je vérifie : ce qui change dans les configurations par défaut des OS modernes (comme Windows 11 ou Server 2025), pourquoi Responder reste efficace malgré les mises à jour, et quelles nouvelles fonctionnalités apparaissent sur l'outil (comme les attaques IPv6).</li>
+                        <li>Je vérifie : la source et la date, ce qui change pour un utilisateur, ce qui devient obsolète (fin de support d'une version) et quelles nouveautés apparaissent dans l'outil.</li>
                     </ul>
                 </li>
                 <li><b>Synthèse</b>
                     <ul>
-                        <li>Je résume les points importants dans une fiche de veille : nouvelles tendances d'attaque, risks de compromission, et procédures de désactivation des protocoles vulnérables.</li>
+                        <li>Je résume les points importants dans une fiche de veille : nouveautés, risques d'obsolescence, points de vigilance et procédure de migration si besoin.</li>
                     </ul>
                 </li>
             </ol>
@@ -478,59 +478,60 @@
         <div class="veille-section">
             <div class="veille-h3">Exemples d'articles suivis dans ma veille</div>
             <p class="veille-p">Pour valider cette veille, voici les trois types d'articles concrets analysés régulièrement :</p>
-            <p class="veille-p" style="margin-top:0.8rem;"><b>1 — L'article technique (Offensif) :</b> « HackTricks : LLMNR / NBT-NS Poisoning and Relay ». Cet article détaille le fonctionnement exact des commandes de Responder (ex: <code>python3 Responder.py -I eth0 -rdv</code>) et montre comment l'outil capture visuellement les identifiants.</p>
-            <p class="veille-p" style="margin-top:0.8rem;"><b>2 — La documentation officielle (Défensif) :</b> « Microsoft Learn : Disabling LLMNR/NetBIOS via Group Policy ». Ce guide explique comment utiliser les GPO pour couper ces protocoles à l'échelle d'une entreprise et imposer l'usage de Kerberos.</p>
-            <p class="veille-p" style="margin-top:0.8rem;"><b>3 — L'évolution de la menace (Actualité) :</b> « The Hacker News : MitM Attacks in Windows Domains via IPv6 ». Cet article démontre que Responder évolue et cible désormais l'IPv6 (activé par défaut sur Windows), ce qui en fait un outil toujours d'actualité.</p>
+            <p class="veille-p" style="margin-top:0.8rem;"><b>1 — L'article technique (Blog officiel) :</b> « Cutting Provider Memory by 80%: crossplane-runtime v2.4 and Client Caching » (Blog Crossplane, 08/10/2026). Cet article présente comment la version 2.4 de crossplane-runtime réduit la mémoire consommée par les providers grâce au cache client, ce qui compte pour dimensionner un cluster. <a href="https://blog.crossplane.io/cutting-provider-memory-by-80-crossplane-runtime-v2-4-and-client-caching/" target="_blank" rel="noopener noreferrer">Lire l'article</a></p>
+            <p class="veille-p" style="margin-top:0.8rem;"><b>2 — La documentation officielle (Notes de version) :</b> « Crossplane v2.4.0 » (GitHub, août 2026). Les notes de version détaillent les nouveautés : réconciliation immédiate d'une ressource composite quand une ressource surveillée change, mise à zéro des providers compatibles, artefacts analysables par un scanner de vulnérabilités. Elles annoncent aussi la fin de support de la v1.20 en novembre 2026. <a href="https://github.com/crossplane/crossplane/releases" target="_blank" rel="noopener noreferrer">Voir les releases</a></p>
+            <p class="veille-p" style="margin-top:0.8rem;"><b>3 — L'évolution de l'écosystème (Actualité) :</b> « Upbound Launches Platform to Unify Cloud and AI Infrastructure Operations » (GlobeNewswire, 19/08/2026). Ce communiqué de l'éditeur principal de l'écosystème montre la tendance vers une plateforme unique pour piloter plusieurs control planes. <a href="https://www.globenewswire.com/news-release/2026/08/19/3347812/0/en/upbound-launches-platform-to-unify-cloud-and-ai-infrastructure-operations.html" target="_blank" rel="noopener noreferrer">Lire le communiqué</a></p>
         </div>
 
         <div class="veille-section">
-            <div class="veille-h3">Pourquoi la veille technologique est vitale pour un Administrateur Sécurité ?</div>
+            <div class="veille-h3">Pourquoi la veille technologique est vitale pour un Administrateur Systèmes et Réseaux ?</div>
             <p class="veille-p">Faire une veille technologique n'est pas une option, c'est une compétence métier obligatoire pour plusieurs raisons stratégiques :</p>
             <ul class="veille-ul">
-                <li><b>Anticiper l'obsolescence :</b> Des protocoles indispensables hier (comme NetBIOS) deviennent les failles majeures d'aujourd'hui. La veille permet de savoir quand une technologie devient dangereuse pour planifier son retrait.</li>
-                <li><b>Garder une longueur d'avance :</b> Les attaquants font progresser leurs outils en permanence. Sans veille, les défenses d'un administrateur restent figées alors que la menace évolue.</li>
-                <li><b>Prendre des décisions basées sur des risques réels :</b> La veille permet de prioriser les chantiers de sécurité en entreprise en se concentrant sur les failles les plus exploitées du moment.</li>
+                <li><b>Anticiper l'obsolescence :</b> Une version non maintenue (comme la v1.20 après novembre 2026) ne reçoit plus de correctifs. La veille permet de planifier la migration avant la fin de support.</li>
+                <li><b>Garder une longueur d'avance :</b> L'infrastructure as code évolue vite, des scripts ponctuels vers des control planes qui réconcilient en continu. Sans veille, les compétences d'un administrateur restent figées.</li>
+                <li><b>Prendre des décisions basées sur des faits :</b> La veille permet de comparer Crossplane à Terraform, Ansible ou Pulumi avec des sources datées plutôt que des impressions.</li>
             </ul>
         </div>
 
         <div class="veille-section">
-            <div class="veille-h3">Objectif de ma veille sur Responder</div>
+            <div class="veille-h3">Objectif de ma veille sur Crossplane</div>
             <ul class="veille-ul">
-                <li>Comprendre l'évolution des attaques par interception sur un réseau local</li>
-                <li>Identifier les faiblesses liées aux configurations par défaut des systèmes modernes</li>
-                <li>Suivre les nouvelles protections (transition NTLM vers Kerberos, SMB Signing)</li>
-                <li>Adapter les recommandations de sécurité et les GPO en entreprise</li>
+                <li>Comprendre le modèle d'infrastructure pilotée par Kubernetes</li>
+                <li>Suivre les évolutions de la v2 et le cycle de versions</li>
+                <li>Identifier les points de vigilance : complexité des Compositions, maturité des providers, sécurité</li>
+                <li>Adapter les pratiques de déploiement et de maintenance en entreprise</li>
             </ul>
         </div>
 
         <div class="veille-section">
-            <div class="veille-h3">L'importance de Responder dans le métier d'Administrateur Sécurité</div>
-            <p class="veille-p">L'outil Responder occupe une place importante dans le métier d'Administrateur Sécurité car il permet de mettre en lumière des vulnérabilités invisibles à l'œil nu situées au cœur même des protocoles réseau.</p>
+            <div class="veille-h3">L'importance de Crossplane dans le métier d'Administrateur Systèmes et Réseaux</div>
+            <p class="veille-p">L'outil Crossplane occupe une place grandissante dans le métier car il change la façon de gérer l'infrastructure : on ne lance plus des commandes, on déclare un état à maintenir.</p>
 
-            <p class="veille-p" style="margin-top:1rem;"><b>1 — Comprendre la menace réelle</b></p>
-            <p class="veille-p">Responder permet à l'administrateur sécurité de comprendre comment fonctionnent les attaques par empoisonnement de flux (Spoofing) et de visualiser concrètement comment un attaquant peut intercepter des identifiants sans forcer de mot de passe, simplement en écoutant les machines bavardes du réseau.</p>
-            <p class="veille-p"> <b>Impact métier :</b> Cette compréhension aide l'administrateur à ne jamais faire confiance aux configurations réseau par défaut des systèmes.</p>
+            <p class="veille-p" style="margin-top:1rem;"><b>1 — Comprendre le modèle réel</b></p>
+            <p class="veille-p">Crossplane permet à l'administrateur de comprendre comment fonctionne la réconciliation continue : l'état réel est comparé à l'état déclaré et l'écart est corrigé automatiquement.</p>
+            <p class="veille-p"> <b>Impact métier :</b> Cette compréhension aide l'administrateur à raisonner en état voulu plutôt qu'en suite de commandes manuelles.</p>
 
-            <p class="veille-p" style="margin-top:1rem;"><b>2 — Tester la résistance des systèmes (prévention)</b></p>
-            <p class="veille-p">Dans un cadre légal et autorisé, Responder peut être lancé quelques minutes sur le réseau pour cartographier les machines vulnérables, vérifier si des postes clients transmettent leurs hashes de connexion, et identifier les serveurs mal configurés.</p>
-            <p class="veille-p"> <b>Rôle de l'Admin Sécurité :</b> Plutôt que d'attendre une fuite de données, il simule l'interception pour corriger les failles avant qu'un pirate ne se branche sur le réseau.</p>
+            <p class="veille-p" style="margin-top:1rem;"><b>2 — Tester avant de déployer (prévention)</b></p>
+            <p class="veille-p">Une nouvelle version de Crossplane ou d'un provider peut être testée sur un cluster de laboratoire avant d'être utilisée en production.</p>
+            <p class="veille-p"> <b>Rôle de l'Admin Systèmes et Réseaux :</b> Plutôt que de subir une panne après une mise à jour, il valide la version et les Compositions en amont.</p>
 
-            <p class="veille-p" style="margin-top:1rem;"><b>3 — Améliorer les protections en entreprise</b></p>
-            <p class="veille-p">Grâce aux tests et constats faits avec Responder, l'administrateur sécurité met en place des contre-mesures définitives :</p>
+            <p class="veille-p" style="margin-top:1rem;"><b>3 — Améliorer les pratiques en entreprise</b></p>
+            <p class="veille-p">Grâce aux informations de la veille, l'administrateur met en place des pratiques durables :</p>
             <ul class="veille-ul">
-                <li>Désactivation de LLMNR et NetBIOS via des stratégies de groupe (GPO) centralisées.</li>
-                <li>Activation de la signature SMB (SMB Signing) pour empêcher le relais de session.</li>
-                <li>Désactivation ou sécurisation de l'IPv6 s'il n'est pas utilisé.</li>
+                <li>Stocker les définitions d'infrastructure dans Git (GitOps).</li>
+                <li>Limiter qui peut créer quoi avec les droits d'accès Kubernetes (RBAC).</li>
+                <li>Proposer des Compositions validées plutôt que laisser chacun créer ses ressources.</li>
+                <li>Planifier la montée de version avant la fin de support.</li>
             </ul>
-            <p class="veille-p" style="margin-top:0.5rem;"> <b>Exemple concret en entreprise :</b> Si Responder capture le hash d'un utilisateur suite à une faute de frappe dans l'explorateur de fichiers &rarr; l'admin sécurité sait qu'il doit déployer une GPO pour couper immédiatement le protocole LLMNR.</p>
+            <p class="veille-p" style="margin-top:0.5rem;"> <b>Exemple concret en entreprise :</b> Si une ressource est modifiée à la main hors de Git, Crossplane détecte l'écart avec l'état déclaré &rarr; l'administrateur sait qu'il doit imposer le passage par le dépôt pour toute modification.</p>
 
             <p class="veille-p" style="margin-top:1rem;"><b>4 — Outil pédagogique et professionnel</b></p>
-            <p class="veille-p">Pour un futur administrateur sécurité, Responder est important car il fait partie des outils standards de la cybersécurité (présent sur Kali Linux). Il aide à développer une solide culture réseau (modèle OSI, résolution de noms, fonctionnement d'Active Directory) et s'inscrit parfaitement dans les exigences de diplômes comme le BTS SIO (option SISR).</p>
+            <p class="veille-p">Pour un futur administrateur systèmes et réseaux, Crossplane est important car c'est un projet de la CNCF qui s'appuie sur Kubernetes. Il aide à développer une culture de l'infrastructure as code, du cloud et de l'automatisation, et s'inscrit dans les exigences du BTS SIO (option SISR).</p>
         </div>
 
         <div class="veille-section">
             <div class="veille-h3">5 — Phrase de synthèse</div>
-            <div class="veille-quote">"Responder est un outil fondamental pour un administrateur sécurité car il démontre comment les configurations réseau historiques par défaut peuvent être détournées pour voler des identifiants, permettant ainsi de mettre en place les contre-mesures nécessaires pour verrouiller définitivement l'infrastructure interne."</div>
+            <div class="veille-quote">"Crossplane est un outil à suivre pour un administrateur systèmes et réseaux car il transforme Kubernetes en control plane d'infrastructure, et la veille permet de savoir quand et comment l'adopter tout en gardant ses déploiements maintenus et sécurisés."</div>
         </div>
 
     </div>
