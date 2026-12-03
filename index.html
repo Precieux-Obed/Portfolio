@@ -2,7 +2,9 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <link href="https://fonts.googleapis.com/css2?family=PiratPa+One&family=DM+Mono&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Précieux Kiampana — Portfolio BTS SIO SISR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=DM+Mono&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #0A0A0A;
@@ -155,6 +157,29 @@
         .btn-fiche:hover { background: #c8a84b; color: #000; }
         .btn-doc { display: inline-block; padding: 0.7rem 1.5rem; border: 2px solid var(--text); color: var(--text); font-weight: 700; font-size: 0.85rem; text-decoration: none; margin-right: 10px; margin-bottom: 10px; transition: 0.3s; cursor: pointer; background: transparent; letter-spacing: 1px; }
         .btn-doc:hover { background: var(--text); color: #000; }
+
+        /* ── MISE À JOUR : PROJETS E5 ── */
+        .project-card h3 { line-height: 1.35; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.2rem; }
+        .project-tag { font-family: 'DM Mono'; font-size: 0.7rem; color: #CCC; border: 1px solid var(--border); padding: 3px 8px; border-radius: 3px; }
+        .project-card.is-new { position: relative; border-color: rgba(255,0,0,0.35); }
+        .badge-new { position: absolute; top: 1rem; right: 1rem; font-family: 'DM Mono'; font-size: 0.65rem; color: #000; background: var(--accent); padding: 2px 8px; border-radius: 3px; letter-spacing: 1px; }
+        .project-cta { display: inline-block; margin-top: 1.2rem; font-family: 'DM Mono'; font-size: 0.8rem; color: var(--accent); }
+
+        /* ── MISE À JOUR : NAVIGATION ACTIVE ── */
+        .nav-link.active { color: var(--accent); }
+        .nav-link.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--accent); }
+
+        /* ── MISE À JOUR : ÉCRANS TACTILES ET MOBILES ── */
+        @media (hover: none) { body { cursor: auto; } #custom-cursor { display: none; } }
+        @media (max-width: 800px) {
+            .nav { flex-direction: column; gap: 1rem; }
+            .nav > div:last-child { flex-wrap: wrap; justify-content: center; gap: 18px !important; }
+            .grid-profil, .e6-project { grid-template-columns: 1fr; gap: 2rem; }
+            .page { padding: 4vh 6%; }
+            .shape-skull { font-size: 12rem; }
+            #wanted-container { width: 260px; }
+        }
     </style>
 </head>
 <body>
@@ -171,12 +196,12 @@
     <nav class="nav">
         <div class="pirate-title">PRÉCIEUX.</div>
         <div style="display:flex; gap:30px;">
-            <a class="nav-link" onclick="triggerNav('home', '550x807.jpg', event)">Accueil</a>
-            <a class="nav-link" onclick="triggerNav('profil', 'zoro.webp', event)">Profil</a>
-            <a class="nav-link" onclick="triggerNav('bts', 'kaido.jpg', event)">BTS SIO</a>
-            <a class="nav-link" onclick="triggerNav('projects', 'ussop.webp', event)">E5</a>
-            <a class="nav-link" onclick="triggerNav('e6', 'prime-croco.webp', event)">E6</a>
-            <a class="nav-link" onclick="triggerNav('veille', 'Eb6tGH5XQAAr_Z9.jpg', event)">Veille</a>
+            <a class="nav-link active" data-page="home" onclick="triggerNav('home', '550x807.jpg', event)">Accueil</a>
+            <a class="nav-link" data-page="profil" onclick="triggerNav('profil', 'zoro.webp', event)">Profil</a>
+            <a class="nav-link" data-page="bts" onclick="triggerNav('bts', 'kaido.jpg', event)">BTS SIO</a>
+            <a class="nav-link" data-page="projects" onclick="triggerNav('projects', 'ussop.webp', event)">E5</a>
+            <a class="nav-link" data-page="e6" onclick="triggerNav('e6', 'prime-croco.webp', event)">E6</a>
+            <a class="nav-link" data-page="veille" onclick="triggerNav('veille', 'Eb6tGH5XQAAr_Z9.jpg', event)">Veille</a>
         </div>
     </nav>
 
@@ -242,13 +267,14 @@
                                     <h4 style="font-size: 1rem; margin: 0.2rem 0; font-family: 'DM Mono'; font-weight: 800;">Intro to Cybersecurity</h4>
                                     <p style="color:#888; font-size: 0.75rem; margin: 0; font-family: 'DM Mono';">Cisco Academy</p>
                                 </div>
-                    </a>
+                            </div>
+                        </a>
 
+                    </div>
                 </div>
-            </div> 
-        </div> 
-    </div> 
-</section> 
+            </div>
+        </div>
+    </section>
 
     <!-- BTS SIO -->
     <section id="bts" class="page">
@@ -301,46 +327,68 @@
         
         <div class="projects-grid">
             
-            <!-- Projet 1 -->
-            <a href="Projet professionnel1 (5) (4).pdf" target="_blank" style="text-decoration: none; color: inherit;">
-                <div class="project-card">
-                    <span class="project-num">#01_SYS</span>
-                    <h3>Virtualisation d’un serveur physique et mise en place de fichier sécurisé</h3>
-                    <p style="color:#888; margin-bottom: 0;">Migration d'infrastructures physiques vers des environnements virtuels et sécurisation des partages de données.</p>
+            <!-- Projet 1 : OpenTofu -->
+            <a href="E5_OpenTofu_Proxmox_Precieux%20(1).pdf" target="_blank" style="text-decoration: none; color: inherit;">
+                <div class="project-card is-new">
+                    <span class="badge-new">NOUVEAU</span>
+                    <span class="project-num">#01_AUTOMATISATION</span>
+                    <h3>Déploiement automatisé de machines virtuelles avec OpenTofu sur Proxmox</h3>
+                    <p style="color:#888; margin-bottom: 0;">Infrastructure as code : création d'une VM prête à l'emploi en une commande, à partir d'un modèle Debian 13 et d'un jeton API à droits limités.</p>
+                    <div class="project-tags"><span class="project-tag">OpenTofu</span><span class="project-tag">Proxmox VE</span><span class="project-tag">cloud-init</span></div>
+                    <span class="project-cta">Voir le dossier →</span>
                 </div>
             </a>
 
-            <!-- Projet 2 -->
-            <a href="Conf Réseau.pdf" target="_blank" style="text-decoration: none; color: inherit;">
-                <div class="project-card">
-                    <span class="project-num">#02_RESEAU</span>
-                    <h3>Configuration Routeur, VLANs et VMs</h3>
-                    <p style="color:#888; margin-bottom: 0;">Segmentation réseau, routage inter-VLAN et interconnexion des machines virtuelles pour optimiser la sécurité.</p>
+            <!-- Projet 2 : Authentik -->
+            <a href="E5_Authentik_Precieux.pdf" target="_blank" style="text-decoration: none; color: inherit;">
+                <div class="project-card is-new">
+                    <span class="badge-new">NOUVEAU</span>
+                    <span class="project-num">#02_IDENTITE</span>
+                    <h3>Connexion unique et double authentification avec Authentik</h3>
+                    <p style="color:#888; margin-bottom: 0;">Centralisation des comptes des techniciens, double vérification par code sur téléphone et connexion à Proxmox en OpenID Connect.</p>
+                    <div class="project-tags"><span class="project-tag">Authentik</span><span class="project-tag">SSO</span><span class="project-tag">MFA</span><span class="project-tag">Docker</span></div>
+                    <span class="project-cta">Voir le dossier →</span>
                 </div>
             </a>
 
-            <!-- Projet 3 -->
+            <!-- Projet 3 : Nextcloud -->
+            <a href="Nextcloud_documentation (1).pdf" target="_blank" style="text-decoration: none; color: inherit;">
+                <div class="project-card is-new">
+                    <span class="badge-new">NOUVEAU</span>
+                    <span class="project-num">#03_CLOUD</span>
+                    <h3>Mise en place d'un cloud privé avec Nextcloud</h3>
+                    <p style="color:#888; margin-bottom: 0;">Déploiement d'une solution de stockage et de partage de fichiers hébergée en interne, pour garder la maîtrise des données.</p>
+                    <div class="project-tags"><span class="project-tag">Nextcloud</span><span class="project-tag">Stockage</span><span class="project-tag">Partage</span></div>
+                    <span class="project-cta">Voir le dossier →</span>
+                </div>
+            </a>
+
+            <!-- Projet 4 : GlusterFS -->
             <a href="GlusterFS.pdf" target="_blank" style="text-decoration: none; color: inherit;">
                 <div class="project-card">
-                    <span class="project-num">#03_STOCKAGE</span>
+                    <span class="project-num">#04_STOCKAGE</span>
                     <h3>Mise en œuvre d'une solution de stockage haute disponibilité (GlusterFS)</h3>
                     <p style="color:#888; margin-bottom: 0;">Déploiement d'un système de fichiers distribué pour garantir la réplication et la tolérance aux pannes des données.</p>
+                    <div class="project-tags"><span class="project-tag">GlusterFS</span><span class="project-tag">Haute disponibilité</span></div>
+                    <span class="project-cta">Voir le dossier →</span>
                 </div>
             </a>
 
-            <!-- Projet 4 -->
+            <!-- Projet 5 : Zabbix -->
             <a href="Zabbix.pdf" target="_blank" style="text-decoration: none; color: inherit;">
                 <div class="project-card">
-                    <span class="project-num">#04_SUPERVISION</span>
+                    <span class="project-num">#05_SUPERVISION</span>
                     <h3>Mise en place d'une solution de supervision (Zabbix)</h3>
                     <p style="color:#888; margin-bottom: 0;">Monitoring centralisé des équipements, suivi des métriques de performance et alertes en temps réel.</p>
+                    <div class="project-tags"><span class="project-tag">Zabbix</span><span class="project-tag">Supervision</span></div>
+                    <span class="project-cta">Voir le dossier →</span>
                 </div>
             </a>
 
-            <!-- Projet 5 : Tableau de Synthèse -->
-            <a href="tableau_synthese_v2 (1).xlsx" target="_blank" style="text-decoration: none; color: inherit;">
+            <!-- Projet 6 : Tableau de Synthèse -->
+            <a href="tableau_synthese_v2%20(1).xlsx" target="_blank" style="text-decoration: none; color: inherit;">
                 <div class="project-card" style="border-color: rgba(255,0,0,0.3);">
-                    <span class="project-num" style="color: var(--accent);">#05_SYNTHESE</span>
+                    <span class="project-num" style="color: var(--accent);">#06_SYNTHESE</span>
                     <h3>Tableau de Synthèse des Compétences</h3>
                     <p style="color:#888; margin-bottom: 0;">Consultation du portefeuille de validation des compétences SISR liées aux réalisations professionnelles.</p>
                 </div>
@@ -382,6 +430,7 @@
                 </div>
             </div>
 
+        </div>
     </section>
 
     <!-- VEILLE -->
@@ -661,6 +710,8 @@
     }
   })();
 </script>
+        </div>
+    </div>
 </section>
     <script>
         // Curseur custom
@@ -712,6 +763,7 @@
                     container.animate([{ opacity: 1 }, { opacity: 0, scale: 1.2 }], { duration: 200, fill: 'forwards' });
                     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
                     document.getElementById(pageId).classList.add('active');
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.toggle('active', l.dataset.page === pageId));
                     window.scrollTo(0, 0);
                     
                     setTimeout(() => {
