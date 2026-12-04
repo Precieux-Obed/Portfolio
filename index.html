@@ -653,13 +653,14 @@
     <table class="veille-table">
       <thead>
         <tr>
-          <th style="width: 120px;">Date</th>
-          <th style="width: 230px;">Source</th>
+          <th style="width: 110px;">Publié le</th>
+          <th style="width: 110px;">Ajouté le</th>
+          <th style="width: 210px;">Source</th>
           <th>Article / Release</th>
         </tr>
       </thead>
       <tbody id="veille-articles">
-        <tr><td colspan="3">Chargement…</td></tr>
+        <tr><td colspan="4">Chargement…</td></tr>
       </tbody>
     </table>
   </div>
@@ -687,13 +688,19 @@
       for (const a of uniques) {
         const ligne = document.createElement("tr");
         const cDate = document.createElement("td");
+        const cAjout = document.createElement("td");
         const cSource = document.createElement("td");
         const cTitre = document.createElement("td");
         const badge = document.createElement("span");
         const lien = document.createElement("a");
 
-        cDate.textContent = a.date;
+        // Date de publication de l'article + date d'ajout dans le tableau (format JJ/MM/AAAA)
+        const enFrancais = d => d ? d.split("-").reverse().join("/") : "—";
+        cDate.textContent = enFrancais(a.date);
         cDate.style.whiteSpace = "nowrap";
+        cAjout.textContent = enFrancais(a.added);
+        cAjout.style.whiteSpace = "nowrap";
+        cAjout.style.opacity = "0.7";
 
         badge.className = "veille-badge";
         badge.textContent = a.source;
@@ -706,14 +713,14 @@
         lien.rel = "noopener";
         cTitre.appendChild(lien);
 
-        ligne.append(cDate, cSource, cTitre);
+        ligne.append(cDate, cAjout, cSource, cTitre);
         corps.appendChild(ligne);
       }
     } catch (e) {
       corps.replaceChildren();
       const ligne = document.createElement("tr");
       const cell = document.createElement("td");
-      cell.colSpan = 3;
+      cell.colSpan = 4;
       cell.textContent = "Aucun article pour le moment.";
       ligne.appendChild(cell);
       corps.appendChild(ligne);
