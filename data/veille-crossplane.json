@@ -1,155 +1,180 @@
 {
-  "updated": "2026-11-30 19:35 UTC",
+  "updated": "2026-12-04 07:52 UTC",
   "articles": [
     {
-      "date": "2026-11-30",
+      "date": "2026-11-24",
       "source": "GitHub crossplane/crossplane (releases)",
       "title": "v2.4.4",
-      "link": "https://github.com/crossplane/crossplane/releases/tag/v2.4.4"
+      "link": "https://github.com/crossplane/crossplane/releases/tag/v2.4.4",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-11-24",
       "source": "GitHub crossplane/crossplane (releases)",
       "title": "v2.3.8",
-      "link": "https://github.com/crossplane/crossplane/releases/tag/v2.3.8"
+      "link": "https://github.com/crossplane/crossplane/releases/tag/v2.3.8",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-11-24",
       "source": "GitHub crossplane/crossplane (releases)",
       "title": "v1.20.15",
-      "link": "https://github.com/crossplane/crossplane/releases/tag/v1.20.15"
+      "link": "https://github.com/crossplane/crossplane/releases/tag/v1.20.15",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-11-24",
       "source": "GitHub crossplane/crossplane (releases)",
       "title": "apis/v2.4.4",
-      "link": "https://github.com/crossplane/crossplane/releases/tag/apis%2Fv2.4.4"
+      "link": "https://github.com/crossplane/crossplane/releases/tag/apis%2Fv2.4.4",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-11-24",
       "source": "GitHub crossplane/crossplane (releases)",
       "title": "apis/v2.3.8",
-      "link": "https://github.com/crossplane/crossplane/releases/tag/apis%2Fv2.3.8"
+      "link": "https://github.com/crossplane/crossplane/releases/tag/apis%2Fv2.3.8",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-11-24",
       "source": "GitHub crossplane/crossplane (releases)",
       "title": "v2.5.0",
-      "link": "https://github.com/crossplane/crossplane/releases/tag/v2.5.0"
+      "link": "https://github.com/crossplane/crossplane/releases/tag/v2.5.0",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
-      "source": "GitHub crossplane/crossplane (releases)",
-      "title": "apis/v2.5.0",
-      "link": "https://github.com/crossplane/crossplane/releases/tag/apis%2Fv2.5.0"
-    },
-    {
-      "date": "2026-11-30",
-      "source": "GitHub crossplane/crossplane (releases)",
-      "title": "v2.6.0-rc.0",
-      "link": "https://github.com/crossplane/crossplane/releases/tag/v2.6.0-rc.0"
-    },
-    {
-      "date": "2026-11-30",
+      "date": "2026-11-24",
       "source": "GitHub crossplane/crossplane (releases)",
       "title": "v2.5.0-rc.1",
-      "link": "https://github.com/crossplane/crossplane/releases/tag/v2.5.0-rc.1"
+      "link": "https://github.com/crossplane/crossplane/releases/tag/v2.5.0-rc.1",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-11-23",
+      "source": "GitHub crossplane/crossplane (releases)",
+      "title": "apis/v2.5.0",
+      "link": "https://github.com/crossplane/crossplane/releases/tag/apis%2Fv2.5.0",
+      "added": "2026-11-30"
+    },
+    {
+      "date": "2026-11-18",
+      "source": "GitHub crossplane/crossplane (releases)",
+      "title": "v2.6.0-rc.0",
+      "link": "https://github.com/crossplane/crossplane/releases/tag/v2.6.0-rc.0",
+      "added": "2026-11-30"
+    },
+    {
+      "date": "2026-11-18",
       "source": "GitHub crossplane/crossplane (releases)",
       "title": "apis/v2.6.0-rc.0",
-      "link": "https://github.com/crossplane/crossplane/releases/tag/apis%2Fv2.6.0-rc.0"
+      "link": "https://github.com/crossplane/crossplane/releases/tag/apis%2Fv2.6.0-rc.0",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-10-30",
       "source": "Crossplane Blog",
       "title": "Meet Crossplane in Salt Lake City for KubeCon NA 2026!",
-      "link": "https://blog.crossplane.io/meet-crossplane-in-salt-lake-city-for-kubecon-na-2026/"
+      "link": "https://blog.crossplane.io/meet-crossplane-in-salt-lake-city-for-kubecon-na-2026/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-10-08",
       "source": "Crossplane Blog",
       "title": "Cutting Provider Memory by 80%: crossplane-runtime v2.4 and Client Caching",
-      "link": "https://blog.crossplane.io/cutting-provider-memory-by-80-crossplane-runtime-v2-4-and-client-caching/"
+      "link": "https://blog.crossplane.io/cutting-provider-memory-by-80-crossplane-runtime-v2-4-and-client-caching/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-10-01",
       "source": "Crossplane Blog",
       "title": "Introducing The New Crossplane CLI Developer Experience",
-      "link": "https://blog.crossplane.io/introducing-the-new-crossplane-cli-developer-experience/"
+      "link": "https://blog.crossplane.io/introducing-the-new-crossplane-cli-developer-experience/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-06-23",
       "source": "Crossplane Blog",
       "title": "Building Modelplane on Crossplane",
-      "link": "https://blog.crossplane.io/building-modelplane/"
+      "link": "https://blog.crossplane.io/building-modelplane/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-06-05",
       "source": "Crossplane Blog",
       "title": "Is your control plane ready for Crossplane v2?",
-      "link": "https://blog.crossplane.io/v2-upgrade-check/"
+      "link": "https://blog.crossplane.io/v2-upgrade-check/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-03-19",
       "source": "Crossplane Blog",
       "title": "Introducing function-kro: YAML+CEL Composition Meets Crossplane",
-      "link": "https://blog.crossplane.io/function-kro-yaml-cel/"
+      "link": "https://blog.crossplane.io/function-kro-yaml-cel/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-03-18",
       "source": "Crossplane Blog",
       "title": "Meet Crossplane in Amsterdam for KubeCon EU 2026!",
-      "link": "https://blog.crossplane.io/meet-crossplane-in-amsterdam-for-kubecon-eu-2026/"
+      "link": "https://blog.crossplane.io/meet-crossplane-in-amsterdam-for-kubecon-eu-2026/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-03-17",
       "source": "Crossplane Blog",
       "title": "Crossplane v2.2 — More Capable, More Reliable, More Observable",
-      "link": "https://blog.crossplane.io/crossplane-v2-2-more-capable-more-reliable-more-observable/"
+      "link": "https://blog.crossplane.io/crossplane-v2-2-more-capable-more-reliable-more-observable/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-02-25",
       "source": "Crossplane Blog",
       "title": "Crossplane & AI: The Case for API-First Infrastructure",
-      "link": "https://blog.crossplane.io/crossplane-ai-the-case-for-api-first-infrastructure/"
+      "link": "https://blog.crossplane.io/crossplane-ai-the-case-for-api-first-infrastructure/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2025-11-06",
       "source": "Crossplane Blog",
       "title": "Announcing Crossplane’s CNCF Graduation",
-      "link": "https://blog.crossplane.io/crossplane-cncf-graduation/"
+      "link": "https://blog.crossplane.io/crossplane-cncf-graduation/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2025-08-13",
       "source": "Crossplane Blog",
       "title": "Announcing Crossplane 2.0",
-      "link": "https://blog.crossplane.io/announcing-crossplane-2-0/"
+      "link": "https://blog.crossplane.io/announcing-crossplane-2-0/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2025-03-26",
       "source": "Crossplane Blog",
       "title": "Introducing function-python",
-      "link": "https://blog.crossplane.io/introducing-function-python/"
+      "link": "https://blog.crossplane.io/introducing-function-python/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2025-02-25",
       "source": "Crossplane Blog",
       "title": "Strengthening Crossplane's Community-Driven Ecosystem",
-      "link": "https://blog.crossplane.io/community-ecosystem/"
+      "link": "https://blog.crossplane.io/community-ecosystem/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2025-01-31",
       "source": "Crossplane Blog",
       "title": "Crossplane v2: A More Intuitive Way to Manage Applications",
-      "link": "https://blog.crossplane.io/announcing-crossplane-v2-proposal/"
+      "link": "https://blog.crossplane.io/announcing-crossplane-v2-proposal/",
+      "added": "2026-11-30"
     },
     {
-      "date": "2026-11-30",
+      "date": "2024-10-08",
       "source": "Crossplane Blog",
       "title": "My Experience as a Mentee in the LFX Mentorship Program with Crossplane",
-      "link": "https://blog.crossplane.io/lfx-mentorship-2024/"
+      "link": "https://blog.crossplane.io/lfx-mentorship-2024/",
+      "added": "2026-11-30"
     }
   ]
 }
