@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-15 02:22 UTC",
+  "updated": "2026-12-18 13:08 UTC",
   "articles": [
+    {
+      "date": "2026-12-15",
+      "source": "Crossplane Blog",
+      "title": "Know Before You Apply: Introducing the Upjet Diff Server",
+      "link": "https://blog.crossplane.io/know-before-you-apply-introducing-the-upjet-diff-server/",
+      "added": "2026-12-18"
+    },
     {
       "date": "2026-11-24",
       "source": "GitHub crossplane/crossplane (releases)",
